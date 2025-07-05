@@ -1,0 +1,1386 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline';"
+    />
+    <title>Unified AI Hub</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ══════════════════════════════════════════════════════════════
+           DARK NEO GLASS — Complete Design Token System
+           ══════════════════════════════════════════════════════════════ */
+
+      :root {
+        /* ── Backgrounds ── */
+        --bg-void: #0a0b0e;
+        --bg-surface: #111214;
+        --bg-card: #141518;
+        --bg-card-hover: #1a1b1f;
+        --bg-sidebar: #0d0e10;
+        --bg-tertiary: #18191c;
+        --bg-input: #18191c;
+        --bg-modal: rgba(10, 11, 14, 0.94);
+        --bg-tooltip: #222328;
+
+        /* ── Typography Colors ── */
+        --text-primary: #e8e8ec;
+        --text-secondary: #9a9aa6;
+        --text-muted: #5c5c6a;
+        --text-dim: #44444e;
+        --text-heading: #f4f4f7;
+        --text-accent: #14b8a6;
+        --text-inverse: #0a0b0e;
+
+        /* ── Accent Colors ── */
+        --accent-teal: #14b8a6;
+        --accent-teal-dim: rgba(20, 184, 166, 0.12);
+        --accent-teal-glow: rgba(20, 184, 166, 0.25);
+        --accent-teal-hover: #0d9488;
+        --accent-blue: #06b6d4;
+        --accent-blue-dim: rgba(6, 182, 212, 0.15);
+        --accent-purple: #8b5cf6;
+        --accent-purple-dim: rgba(139, 92, 246, 0.15);
+        --accent-info: #38bdf8;
+
+        /* ── Status Colors ── */
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --status-offline: #52525b;
+        --status-online: #10b981;
+        --status-busy: #ef4444;
+        --status-away: #f59e0b;
+
+        /* ── Borders ── */
+        --border-subtle: #1e1e24;
+        --border-light: #2a2a30;
+        --border-glow: rgba(20, 184, 166, 0.25);
+        --border-input: #2a2a30;
+        --border-focus: #14b8a6;
+
+        /* ── Gradients ── */
+        --gradient-primary: linear-gradient(135deg, #14b8a6, #06b6d4);
+        --gradient-accent: linear-gradient(135deg, #14b8a6, #8b5cf6);
+        --gradient-card: linear-gradient(145deg, #141518, #18191c);
+        --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+        --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+        --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+        --gradient-header: linear-gradient(90deg, #14b8a6, #06b6d4);
+
+        /* ── Layered Shadow System ── */
+        --shadow-sm:
+          0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.15);
+        --shadow-md:
+          0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.2),
+          0 8px 16px rgba(0, 0, 0, 0.15);
+        --shadow-lg:
+          0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.2),
+          0 16px 32px rgba(0, 0, 0, 0.2);
+        --shadow-xl:
+          0 4px 8px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.15),
+          0 16px 32px rgba(0, 0, 0, 0.2), 0 32px 64px rgba(0, 0, 0, 0.25);
+        --shadow-card:
+          0 2px 4px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.2),
+          0 8px 24px rgba(0, 0, 0, 0.15);
+        --shadow-card-hover:
+          0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25),
+          0 16px 44px rgba(0, 0, 0, 0.2);
+        --shadow-glow: 0 0 16px rgba(20, 184, 166, 0.15);
+        --shadow-glow-strong: 0 0 24px rgba(20, 184, 166, 0.25);
+        --shadow-glow-accent: 0 0 16px rgba(6, 182, 212, 0.15);
+        --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+
+        /* ── Glass Effects (NOT backdrop-filter dependent) ── */
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-bg-medium: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --glass-highlight: rgba(255, 255, 255, 0.06);
+        --glass-highlight-strong: rgba(255, 255, 255, 0.1);
+
+        /* ── Border Radius ── */
+        --radius-xs: 4px;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-card: 14px;
+        --radius-button: 10px;
+        --radius-input: 10px;
+        --radius-lg: 14px;
+        --radius-xl: 20px;
+        --radius-2xl: 28px;
+        --radius-full: 9999px;
+
+        /* ── Spacing ── */
+        --space-xs: 4px;
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
+        --space-2xl: 48px;
+
+        /* ── Typography ── */
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 2rem;
+
+        /* ── Transitions ── */
+        --transition-fast: 150ms ease;
+        --transition-normal: 250ms ease;
+        --transition-slow: 400ms ease;
+
+        /* ── Scrollbar ── */
+        --scrollbar-thumb: #2a2a32;
+        --scrollbar-thumb-hover: #3a3a44;
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           GLOBAL STYLES
+           ══════════════════════════════════════════════════════════════ */
+
+      html,
+      body {
+        background: transparent !important;
+        margin: 0;
+      }
+
+      body {
+        padding: 16px; /* Float gap — 16px all sides (Rule 1) */
+        height: 100vh;
+        box-sizing: border-box;
+        overflow: hidden;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Display",
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Universal box-sizing — prevents padding from overflowing containers */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Scrollbar — invisible at rest, visible on hover (Rule 13) */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(42, 42, 50, 0) transparent;
+      }
+      *:hover {
+        scrollbar-color: #2a2a32 transparent;
+      }
+      *::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      *::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: rgba(42, 42, 50, 0);
+        border-radius: 3px;
+      }
+      *:hover::-webkit-scrollbar-thumb {
+        background: #2a2a32;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: #3a3a44;
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      /* Text selection */
+      ::selection {
+        background: var(--accent-teal-dim);
+        color: var(--text-heading);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           APP CONTAINER — The visible floating panel
+           ══════════════════════════════════════════════════════════════ */
+
+      .app-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: var(--gradient-bg);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        position: relative;
+        border: none;
+        box-shadow: none;
+      }
+
+      /* Drag handle — absolute overlay enables window drag (Rule 5) */
+      .drag-handle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 48px;
+        -webkit-app-region: drag;
+        z-index: 50;
+        pointer-events: auto;
+      }
+
+      /* Window controls — inside titlebar for reliable no-drag behavior */
+      .titlebar-right {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        -webkit-app-region: no-drag;
+        z-index: 200;
+      }
+
+      /* FLAT action icons group — About & Settings (NO circle background) */
+      .title-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-right: 10px;
+      }
+
+      .title-bar-action {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        transition: color var(--transition-fast);
+        -webkit-app-region: no-drag;
+      }
+
+      .title-bar-action:hover {
+        color: var(--text-primary);
+      }
+
+      .title-bar-action#about-btn:hover {
+        color: var(--accent-teal);
+      }
+
+      .title-bar-action#settings-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .title-bar-action svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* CIRCULAR window controls group — Min/Max/Close */
+      .title-bar-window-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           TITLE BAR — Integrated drag handle + controls (Standard)
+           ══════════════════════════════════════════════════════════════ */
+
+      .titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+        padding: 0 12px 0 20px;
+        /* Ambient gradient mesh — hero card treatment */
+        background:
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(20, 184, 166, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 20% 20%,
+            rgba(139, 92, 246, 0.06) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(6, 182, 212, 0.04) 0%,
+            transparent 60%
+          ),
+          var(--gradient-card);
+        border-bottom: 1px solid var(--border-subtle);
+        /* NO border-radius here — container overflow:hidden clips it */
+        -webkit-app-region: drag;
+        z-index: 200;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      /* Inner highlight — glass edge effect */
+      .titlebar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glass-highlight),
+          transparent
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .titlebar-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .app-logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .app-logo img {
+        height: 18px;
+        width: auto;
+        object-fit: contain;
+        -webkit-user-drag: none;
+      }
+
+      .app-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--accent-teal);
+        white-space: nowrap;
+        margin-right: 10px;
+      }
+
+      .app-tagline {
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .titlebar-center {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Only interactive LEAF elements opt out of drag */
+      button,
+      input,
+      select,
+      a,
+      .titlebar-right,
+      .titlebar-center,
+      .window-ctrl-btn,
+      .title-bar-action,
+      .config-panel {
+        -webkit-app-region: no-drag;
+      }
+
+      .window-ctrl-btn {
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.06);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-muted);
+        transition: all var(--transition-fast);
+        -webkit-app-region: no-drag;
+        padding: 0;
+      }
+
+      .window-ctrl-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .window-ctrl-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text-primary);
+      }
+
+      .window-ctrl-btn.window-close-btn:hover {
+        background: var(--error);
+        color: #ffffff;
+      }
+
+      /* About button hover is handled by .title-bar-action#about-btn */
+
+      /* ══════════════════════════════════════════════════════════════
+           LAYOUT BUTTONS — Glass secondary style
+           ══════════════════════════════════════════════════════════════ */
+
+      .layout-btn {
+        padding: 6px 14px;
+        background: var(--glass-highlight);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        border-radius: var(--radius-button);
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 500;
+        font-family: inherit;
+        transition: all var(--transition-fast);
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .layout-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glass-highlight),
+          transparent
+        );
+        pointer-events: none;
+      }
+
+      .layout-btn:hover {
+        background: var(--bg-card-hover);
+        color: var(--text-primary);
+        border-color: var(--border-light);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .layout-btn:active {
+        transform: translateY(0);
+      }
+
+      .layout-btn.btn-accent {
+        background: var(--accent-teal-dim);
+        border-color: rgba(20, 184, 166, 0.2);
+        color: var(--accent-teal);
+      }
+
+      .layout-btn.btn-accent:hover {
+        background: rgba(20, 184, 166, 0.18);
+        border-color: rgba(20, 184, 166, 0.35);
+        color: var(--text-heading);
+        box-shadow:
+          var(--shadow-sm),
+          0 0 12px rgba(20, 184, 166, 0.1);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           CONFIG PANEL — Glass card with inner highlight
+           ══════════════════════════════════════════════════════════════ */
+
+      .config-panel {
+        position: absolute;
+        top: 48px;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        /* Glass card treatment */
+        background:
+          radial-gradient(
+            ellipse at 70% 30%,
+            rgba(20, 184, 166, 0.06) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 30% 70%,
+            rgba(139, 92, 246, 0.04) 0%,
+            transparent 50%
+          ),
+          var(--gradient-card);
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px 20px;
+        overflow: hidden;
+        box-shadow:
+          0 4px 8px rgba(0, 0, 0, 0.2),
+          0 8px 16px rgba(0, 0, 0, 0.15),
+          0 16px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Inner highlight on config panel */
+      .config-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glass-highlight-strong),
+          transparent
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .config-header {
+        color: var(--text-accent);
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+      }
+
+      .config-instructions {
+        color: var(--text-secondary);
+        font-size: 11px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .config-slots {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .config-slot {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .config-slot label {
+        color: var(--text-muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .config-slot select {
+        background: var(--bg-input);
+        border: 1px solid var(--border-input);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 6px 10px;
+        font-size: 12px;
+        font-family: inherit;
+        min-width: 120px;
+        cursor: pointer;
+        transition:
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+
+      .config-slot select:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .config-slot select option {
+        background: var(--bg-card);
+        color: var(--text-primary);
+      }
+
+      .close-config-btn {
+        padding: 6px 16px;
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--error);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: var(--radius-button);
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 500;
+        font-family: inherit;
+        transition: all var(--transition-fast);
+        margin-left: 12px;
+      }
+
+      .close-config-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: rgba(239, 68, 68, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .close-config-btn:active {
+        transform: translateY(0);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           NOTIFICATION / TOAST SYSTEM
+           ══════════════════════════════════════════════════════════════ */
+
+      .notification {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 16px 24px;
+        border-radius: 12px;
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: var(--shadow-lg);
+        z-index: 10000;
+        max-width: 400px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+        transform: translateX(20px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .notification.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .notification.success {
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.9),
+          rgba(20, 184, 166, 0.9)
+        );
+        border: 1px solid rgba(16, 185, 129, 0.5);
+      }
+
+      .notification.error {
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.9),
+          rgba(220, 38, 38, 0.9)
+        );
+        border: 1px solid rgba(239, 68, 68, 0.5);
+      }
+
+      .notification.info {
+        background: linear-gradient(
+          135deg,
+          rgba(6, 182, 212, 0.9),
+          rgba(20, 184, 166, 0.9)
+        );
+        border: 1px solid rgba(6, 182, 212, 0.5);
+      }
+
+      .notification.warning {
+        background: linear-gradient(
+          135deg,
+          rgba(245, 158, 11, 0.9),
+          rgba(217, 119, 6, 0.9)
+        );
+        border: 1px solid rgba(245, 158, 11, 0.5);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           LOADING OVERLAY
+           ══════════════════════════════════════════════════════════════ */
+
+      .loading-overlay {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        background: rgba(10, 11, 14, 0.85);
+        backdrop-filter: blur(20px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 500;
+        border-radius: var(--radius-xl);
+      }
+
+      .loading-overlay.active {
+        display: flex;
+      }
+
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--border-subtle);
+        border-top-color: var(--accent-teal);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           STATUS INDICATORS
+           ══════════════════════════════════════════════════════════════ */
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--status-offline);
+        transition: all var(--transition-fast);
+      }
+
+      .status-indicator.online {
+        background: var(--status-online);
+        box-shadow: 0 0 8px var(--status-online);
+      }
+
+      .status-indicator.error {
+        background: var(--status-busy);
+        box-shadow: 0 0 8px var(--status-busy);
+      }
+
+      .status-indicator.warning {
+        background: var(--status-away);
+        box-shadow: 0 0 8px var(--status-away);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           INPUT FIELDS
+           ══════════════════════════════════════════════════════════════ */
+
+      input,
+      textarea {
+        background: var(--bg-input);
+        border: 1px solid var(--border-input);
+        border-radius: var(--radius-input);
+        padding: 12px 16px;
+        color: var(--text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        transition:
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--text-dim);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: var(--shadow-glow);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           ABOUT MODAL — Glass card overlay
+           ══════════════════════════════════════════════════════════════ */
+
+      .about-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 11, 14, 0.94);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        animation: fadeIn 200ms ease;
+      }
+
+      .about-overlay.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .about-card {
+        background: linear-gradient(145deg, #141518, #18191c);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        padding: 32px 40px;
+        min-width: 360px;
+        max-width: 440px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+          0 4px 8px rgba(0, 0, 0, 0.15),
+          0 8px 16px rgba(0, 0, 0, 0.15),
+          0 16px 32px rgba(0, 0, 0, 0.2),
+          0 32px 64px rgba(0, 0, 0, 0.25);
+      }
+
+      .about-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glass-highlight-strong),
+          transparent
+        );
+        pointer-events: none;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      }
+
+      .about-close-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.06);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-muted);
+        transition: all var(--transition-fast);
+        padding: 0;
+      }
+
+      .about-close-btn:hover {
+        background: var(--error);
+        color: #ffffff;
+      }
+
+      .about-close-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .about-icon {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        border-radius: 12px;
+        display: block;
+        margin: 0 auto 16px;
+      }
+
+      .about-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0 0 6px 0;
+      }
+
+      .about-version {
+        font-family:
+          "SF Mono", "Fira Code", "Cascadia Code", "JetBrains Mono", monospace;
+        font-size: 14px;
+        color: var(--accent-teal);
+        margin-bottom: 12px;
+      }
+
+      .about-description {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+
+      .about-license {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .about-github-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #14b8a6, #0d9488);
+        color: #0a0b0e;
+        padding: 10px 24px;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        box-shadow: 0 0 16px rgba(20, 184, 166, 0.25);
+        transition: all 150ms ease;
+        cursor: pointer;
+      }
+
+      .about-github-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+      }
+
+      .about-github-badge svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .about-email {
+        display: block;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+      }
+
+      .about-email:hover {
+        color: var(--accent-teal);
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+           STATUS BAR — Mandatory footer
+           ══════════════════════════════════════════════════════════════ */
+
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 28px;
+        padding: 0 16px;
+        background: var(--bg-void);
+        border-top: 1px solid var(--border-subtle);
+        font-size: 12px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+      .status-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .status-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .app-version {
+        color: var(--accent-teal);
+        font-weight: 500;
+      }
+      .status-indicator-bar {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+        flex-shrink: 0;
+      }
+      .status-indicator-bar.offline {
+        background: #52525b;
+        box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Drag handle — absolute overlay at z-index 50, interactive elements override with no-drag -->
+      <div class="drag-handle"></div>
+      <!-- Title Bar — icon + name | centered layout controls | window controls -->
+      <div class="titlebar">
+        <div class="titlebar-left">
+          <div class="app-logo">
+            <img src="icon-titlebar.png" alt="" draggable="false" />
+          </div>
+          <span class="app-title">Unified AI Hub</span>
+          <span class="app-tagline">Single window with all your AIs</span>
+        </div>
+        <div class="titlebar-center">
+          <button class="layout-btn" onclick="sendLayout('horizontal')">
+            &#x2B0C; 3 Columns
+          </button>
+          <button class="layout-btn" onclick="sendLayout('vertical')">
+            &#x2630; 3 Stacked
+          </button>
+          <button class="layout-btn" onclick="sendLayout('grid')">
+            &#x229E; 2x2 Grid
+          </button>
+          <button class="layout-btn" onclick="sendLayout('four-column')">
+            &#x25AD; 4 Columns
+          </button>
+          <button class="layout-btn" onclick="restoreLayout()">
+            &#x21BA; Restore
+          </button>
+          <button class="layout-btn btn-accent" onclick="toggleConfigPanel()">
+            &#x25C9; SELECT MODELS
+          </button>
+        </div>
+        <div class="titlebar-right">
+          <div class="title-bar-actions">
+            <button class="title-bar-action" id="about-btn" title="About">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+            </button>
+            <button
+              class="title-bar-action"
+              id="settings-btn"
+              title="Settings"
+              onclick="toggleConfigPanel()"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="title-bar-window-controls">
+            <button
+              class="window-ctrl-btn"
+              id="window-minimize-btn"
+              title="Minimize"
+            >
+              <svg viewBox="0 0 12 12">
+                <rect x="2" y="5" width="8" height="2" fill="currentColor" />
+              </svg>
+            </button>
+            <button
+              class="window-ctrl-btn"
+              id="window-maximize-btn"
+              title="Maximize"
+            >
+              <svg viewBox="0 0 12 12">
+                <rect
+                  x="2"
+                  y="2"
+                  width="8"
+                  height="8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </button>
+            <button
+              class="window-ctrl-btn window-close-btn"
+              id="window-close-btn"
+              title="Close"
+            >
+              <svg viewBox="0 0 12 12">
+                <path
+                  d="M2 2L10 10M10 2L2 10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Config panel for selecting LLMs -->
+      <div id="configPanel" class="config-panel" style="display: none">
+        <div class="config-header">Select LLMs for Each Window Position</div>
+        <div class="config-instructions">
+          Choose which AI models appear in positions 1-4 across all layouts.
+        </div>
+        <div class="config-slots">
+          <div class="config-slot">
+            <label>Position 1</label>
+            <select
+              id="slot0"
+              onchange="updateActiveLLM(0, this.value)"
+            ></select>
+          </div>
+          <div class="config-slot">
+            <label>Position 2</label>
+            <select
+              id="slot1"
+              onchange="updateActiveLLM(1, this.value)"
+            ></select>
+          </div>
+          <div class="config-slot">
+            <label>Position 3</label>
+            <select
+              id="slot2"
+              onchange="updateActiveLLM(2, this.value)"
+            ></select>
+          </div>
+          <div class="config-slot">
+            <label>Position 4</label>
+            <select
+              id="slot3"
+              onchange="updateActiveLLM(3, this.value)"
+            ></select>
+          </div>
+          <button class="close-config-btn" onclick="toggleConfigPanel()">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Bar — mandatory footer -->
+      <div class="status-bar">
+        <div class="status-left">
+          <div class="status-indicator-bar" id="statusBarIndicator"></div>
+          <span id="statusBarText">Status: Ready</span>
+          <span style="color: var(--text-dim)">|</span>
+          <span id="statusBarItems">4 active models</span>
+        </div>
+        <div class="status-right">
+          <span class="app-version" id="statusBarVersion">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Modal Overlay -->
+    <div class="about-overlay" id="aboutOverlay">
+      <div class="about-card">
+        <button class="about-close-btn" id="aboutCloseBtn">
+          <svg viewBox="0 0 12 12">
+            <path
+              d="M2 2L10 10M10 2L2 10"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <img
+          src="icon-titlebar.png"
+          alt=""
+          class="about-icon"
+          draggable="false"
+        />
+        <h2 class="about-name" id="aboutName">Unified AI Hub</h2>
+        <div class="about-version" id="aboutVersion">v1.0.0</div>
+        <div class="about-description" id="aboutDescription">
+          Single window with all three AIs
+        </div>
+        <div class="about-license">MIT License | Jason Paul Michaels</div>
+        <div
+          style="display: flex; justify-content: center; margin-bottom: 12px"
+        >
+          <a class="about-github-badge" id="aboutGithub">
+            <svg viewBox="0 0 16 16">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </div>
+        <a class="about-email" id="aboutEmail">software@jasonpaulmichaels.co</a>
+      </div>
+    </div>
+
+    <script>
+      // ── Window Controls ──
+      document
+        .getElementById("window-minimize-btn")
+        ?.addEventListener("click", () => {
+          if (window.electronAPI?.minimizeWindow)
+            window.electronAPI.minimizeWindow();
+        });
+      document
+        .getElementById("window-maximize-btn")
+        ?.addEventListener("click", () => {
+          if (window.electronAPI?.maximizeWindow)
+            window.electronAPI.maximizeWindow();
+        });
+      document
+        .getElementById("window-close-btn")
+        ?.addEventListener("click", () => {
+          if (window.electronAPI?.closeWindow) window.electronAPI.closeWindow();
+          else window.close();
+        });
+
+      // ── About Modal ──
+      const aboutOverlay = document.getElementById("aboutOverlay");
+      const aboutCloseBtn = document.getElementById("aboutCloseBtn");
+      const aboutGithub = document.getElementById("aboutGithub");
+      const aboutEmail = document.getElementById("aboutEmail");
+
+      async function openAboutModal() {
+        // Fetch live app info from package.json via main process
+        if (window.electronAPI?.getAppInfo) {
+          const info = await window.electronAPI.getAppInfo();
+          document.getElementById("aboutName").textContent = info.name;
+          document.getElementById("aboutVersion").textContent =
+            "v" + info.version;
+          document.getElementById("aboutDescription").textContent =
+            info.description;
+        }
+        aboutOverlay.classList.add("active");
+      }
+
+      function closeAboutModal() {
+        aboutOverlay.classList.remove("active");
+      }
+
+      document
+        .getElementById("about-btn")
+        ?.addEventListener("click", openAboutModal);
+      aboutCloseBtn?.addEventListener("click", closeAboutModal);
+      aboutOverlay?.addEventListener("click", (e) => {
+        if (e.target === aboutOverlay) closeAboutModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && aboutOverlay.classList.contains("active"))
+          closeAboutModal();
+      });
+
+      aboutGithub?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (window.electronAPI?.openExternal) {
+          window.electronAPI.openExternal(
+            "https://github.com/sanchez314c/unified-ai",
+          );
+        }
+      });
+
+      aboutEmail?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (window.electronAPI?.openExternal) {
+          window.electronAPI.openExternal(
+            "mailto:software@jasonpaulmichaels.co",
+          );
+        }
+      });
+
+      // ── Layout & Config ──
+      let availableLLMs = [];
+      let activeLLMs = [];
+
+      async function initConfig() {
+        availableLLMs = await window.electronAPI.getAvailableLLMs();
+        activeLLMs = await window.electronAPI.getActiveLLMs();
+        populateConfigSlots();
+      }
+
+      function populateConfigSlots() {
+        for (let i = 0; i < 4; i++) {
+          const select = document.getElementById(`slot${i}`);
+          select.innerHTML = "";
+          availableLLMs.forEach((llm) => {
+            const option = document.createElement("option");
+            option.value = llm.key;
+            option.textContent = llm.name;
+            if (activeLLMs[i] === llm.key) {
+              option.selected = true;
+            }
+            select.appendChild(option);
+          });
+        }
+      }
+
+      function sendLayout(layout) {
+        window.electronAPI.changeLayout(layout);
+      }
+
+      function restoreLayout() {
+        window.electronAPI.restoreLayout();
+      }
+
+      function toggleConfigPanel() {
+        const panel = document.getElementById("configPanel");
+        if (!panel) return;
+
+        if (panel.style.display === "none" || panel.style.display === "") {
+          panel.style.display = "block";
+          window.electronAPI.showConfigPanel();
+          initConfig();
+        } else {
+          panel.style.display = "none";
+          window.electronAPI.hideConfigPanel();
+        }
+      }
+
+      function updateActiveLLM(position, llmKey) {
+        window.electronAPI.setActiveLLM(position, llmKey);
+        activeLLMs[position] = llmKey;
+        updateStatusBarCount();
+      }
+
+      // ── Status Bar ──
+      async function initStatusBar() {
+        if (window.electronAPI?.getAppInfo) {
+          const info = await window.electronAPI.getAppInfo();
+          const versionEl = document.getElementById("statusBarVersion");
+          if (versionEl) versionEl.textContent = "v" + info.version;
+        }
+        updateStatusBarCount();
+      }
+
+      function updateStatusBarCount() {
+        const itemsEl = document.getElementById("statusBarItems");
+        if (itemsEl) {
+          const count = activeLLMs.length;
+          itemsEl.textContent =
+            count + " active model" + (count !== 1 ? "s" : "");
+        }
+      }
+
+      // Initialize on load
+      window.addEventListener("DOMContentLoaded", async () => {
+        await initConfig();
+        await initStatusBar();
+      });
+    </script>
+  </body>
+</html>
