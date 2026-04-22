@@ -164,7 +164,7 @@ _Flexible layout options for different workflows and preferences_
 
 ### Directory Structure
 
-```
+```text
 ~/Library/Application Support/Unified AI Hub/    # macOS
 %APPDATA%/Unified AI Hub/                        # Windows
 ~/.config/Unified AI Hub/                        # Linux
@@ -217,6 +217,7 @@ _Comprehensive settings panel for customization and AI preferences_
 - **Browser Profiles**: Clear individual AI browser data
 - **Firewall**: Ensure HTTPS (port 443) is open
 - **Service Status**: Check if AI services are operational
+
 </details>
 
 <details>
@@ -226,6 +227,7 @@ _Comprehensive settings panel for customization and AI preferences_
 - **GPU Acceleration**: Enable hardware acceleration in settings
 - **Session Cleanup**: Clear session data for problematic AIs
 - **Background Processes**: Close other resource-intensive applications
+
 </details>
 
 <details>
@@ -235,6 +237,7 @@ _Comprehensive settings panel for customization and AI preferences_
 - **Force Paste**: Use `Cmd/Ctrl + Shift + V` for force paste
 - **Browser Security**: Some sites block clipboard access
 - **Context Menu**: Right-click for copy/paste options
+
 </details>
 
 <details>
@@ -245,11 +248,12 @@ _Comprehensive settings panel for customization and AI preferences_
 3. Clear application cache
 4. Reset to default settings
 5. Restart application
+
 </details>
 
 ## 📁 Project Structure
 
-```
+```text
 unified-ai/
 ├── src/
 │   ├── main.js          # Electron main process — window, BrowserViews, layouts, IPC

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline';"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self';"
     />
     <title>Unified AI Hub</title>
     <link
@@ -153,7 +153,7 @@
       }
 
       body {
-        padding: 16px; /* Float gap — 16px all sides (Rule 1) */
+        padding: 20px; /* Float gap — room for window shadow to breathe (Rule 5) */
         height: 100vh;
         box-sizing: border-box;
         overflow: hidden;
@@ -170,6 +170,24 @@
         -moz-osx-font-smoothing: grayscale;
       }
 
+      /* Rounded window shadow — body::before mirrors .app-container shape.
+         border-radius 36px (LARGER than --radius-xl 20px) so corners stay round
+         as shadow diffuses outward. filter: drop-shadow() on body composites a
+         rectangle — wrong. box-shadow on .app-container loses corner curvature
+         at fade extremes — wrong. This is the only correct pattern. (Rule 5) */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 20px;
+        border-radius: 36px;
+        box-shadow:
+          0 4px 8px rgba(0, 0, 0, 0.4),
+          0 8px 20px rgba(0, 0, 0, 0.45),
+          0 14px 36px rgba(0, 0, 0, 0.35);
+        pointer-events: none;
+        z-index: -1;
+      }
+
       /* Universal box-sizing — prevents padding from overflowing containers */
       *,
       *::before,
@@ -183,7 +201,7 @@
         scrollbar-color: rgba(42, 42, 50, 0) transparent;
       }
       *:hover {
-        scrollbar-color: #2a2a32 transparent;
+        scrollbar-color: var(--scrollbar-thumb) transparent;
       }
       *::-webkit-scrollbar {
         width: 6px;
@@ -197,10 +215,10 @@
         border-radius: 3px;
       }
       *:hover::-webkit-scrollbar-thumb {
-        background: #2a2a32;
+        background: var(--scrollbar-thumb);
       }
       *::-webkit-scrollbar-thumb:hover {
-        background: #3a3a44;
+        background: var(--scrollbar-thumb-hover);
       }
       *::-webkit-scrollbar-corner {
         background: transparent;
@@ -224,8 +242,8 @@
         border-radius: var(--radius-xl);
         overflow: hidden;
         position: relative;
-        border: none;
-        box-shadow: none;
+        border: 1px solid var(--glass-border);
+        box-shadow: none; /* shadow lives on body::before, NOT here (Rule 5) */
       }
 
       /* Drag handle — absolute overlay enables window drag (Rule 5) */
@@ -530,10 +548,7 @@
         border-bottom: 1px solid var(--border-subtle);
         padding: 14px 20px;
         overflow: hidden;
-        box-shadow:
-          0 4px 8px rgba(0, 0, 0, 0.2),
-          0 8px 16px rgba(0, 0, 0, 0.15),
-          0 16px 32px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--shadow-lg);
       }
 
       /* Inner highlight on config panel */
@@ -651,7 +666,7 @@
         top: 24px;
         right: 24px;
         padding: 16px 24px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         color: white;
         font-size: 14px;
         font-weight: 500;
@@ -833,20 +848,16 @@
       }
 
       .about-card {
-        background: linear-gradient(145deg, #141518, #18191c);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 14px;
+        background: var(--gradient-card);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-card);
         padding: 32px 40px;
         min-width: 360px;
         max-width: 440px;
         text-align: center;
         position: relative;
         overflow: hidden;
-        box-shadow:
-          0 4px 8px rgba(0, 0, 0, 0.15),
-          0 8px 16px rgba(0, 0, 0, 0.15),
-          0 16px 32px rgba(0, 0, 0, 0.2),
-          0 32px 64px rgba(0, 0, 0, 0.25);
+        box-shadow: var(--shadow-xl);
       }
 
       .about-card::before {
@@ -898,7 +909,7 @@
         width: 64px;
         height: 64px;
         object-fit: contain;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
         display: block;
         margin: 0 auto 16px;
       }
@@ -935,21 +946,21 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: linear-gradient(135deg, #14b8a6, #0d9488);
-        color: #0a0b0e;
+        background: var(--gradient-button);
+        color: var(--text-inverse);
         padding: 10px 24px;
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         font-weight: 600;
         font-size: 14px;
         text-decoration: none;
-        box-shadow: 0 0 16px rgba(20, 184, 166, 0.25);
+        box-shadow: var(--shadow-glow-strong);
         transition: all 150ms ease;
         cursor: pointer;
       }
 
       .about-github-badge:hover {
         transform: translateY(-2px);
-        box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+        box-shadow: var(--shadow-glow-strong), 0 4px 12px rgba(0, 0, 0, 0.3);
       }
 
       .about-github-badge svg {
@@ -1009,7 +1020,7 @@
         flex-shrink: 0;
       }
       .status-indicator-bar.offline {
-        background: #52525b;
+        background: var(--status-offline);
         box-shadow: none;
       }
     </style>
@@ -1028,22 +1039,22 @@
           <span class="app-tagline">Single window with all your AIs</span>
         </div>
         <div class="titlebar-center">
-          <button class="layout-btn" onclick="sendLayout('horizontal')">
+          <button class="layout-btn" id="layout-horizontal">
             &#x2B0C; 3 Columns
           </button>
-          <button class="layout-btn" onclick="sendLayout('vertical')">
+          <button class="layout-btn" id="layout-vertical">
             &#x2630; 3 Stacked
           </button>
-          <button class="layout-btn" onclick="sendLayout('grid')">
+          <button class="layout-btn" id="layout-grid">
             &#x229E; 2x2 Grid
           </button>
-          <button class="layout-btn" onclick="sendLayout('four-column')">
+          <button class="layout-btn" id="layout-four-column">
             &#x25AD; 4 Columns
           </button>
-          <button class="layout-btn" onclick="restoreLayout()">
+          <button class="layout-btn" id="layout-restore">
             &#x21BA; Restore
           </button>
-          <button class="layout-btn btn-accent" onclick="toggleConfigPanel()">
+          <button class="layout-btn btn-accent" id="layout-config">
             &#x25C9; SELECT MODELS
           </button>
         </div>
@@ -1069,7 +1080,6 @@
               class="title-bar-action"
               id="settings-btn"
               title="Settings"
-              onclick="toggleConfigPanel()"
             >
               <svg
                 width="16"
@@ -1144,31 +1154,27 @@
             <label>Position 1</label>
             <select
               id="slot0"
-              onchange="updateActiveLLM(0, this.value)"
             ></select>
           </div>
           <div class="config-slot">
             <label>Position 2</label>
             <select
               id="slot1"
-              onchange="updateActiveLLM(1, this.value)"
             ></select>
           </div>
           <div class="config-slot">
             <label>Position 3</label>
             <select
               id="slot2"
-              onchange="updateActiveLLM(2, this.value)"
             ></select>
           </div>
           <div class="config-slot">
             <label>Position 4</label>
             <select
               id="slot3"
-              onchange="updateActiveLLM(3, this.value)"
             ></select>
           </div>
-          <button class="close-config-btn" onclick="toggleConfigPanel()">
+          <button class="close-config-btn" id="close-config-btn">
             Close
           </button>
         </div>
@@ -1229,158 +1235,6 @@
       </div>
     </div>
 
-    <script>
-      // ── Window Controls ──
-      document
-        .getElementById("window-minimize-btn")
-        ?.addEventListener("click", () => {
-          if (window.electronAPI?.minimizeWindow)
-            window.electronAPI.minimizeWindow();
-        });
-      document
-        .getElementById("window-maximize-btn")
-        ?.addEventListener("click", () => {
-          if (window.electronAPI?.maximizeWindow)
-            window.electronAPI.maximizeWindow();
-        });
-      document
-        .getElementById("window-close-btn")
-        ?.addEventListener("click", () => {
-          if (window.electronAPI?.closeWindow) window.electronAPI.closeWindow();
-          else window.close();
-        });
-
-      // ── About Modal ──
-      const aboutOverlay = document.getElementById("aboutOverlay");
-      const aboutCloseBtn = document.getElementById("aboutCloseBtn");
-      const aboutGithub = document.getElementById("aboutGithub");
-      const aboutEmail = document.getElementById("aboutEmail");
-
-      async function openAboutModal() {
-        // Fetch live app info from package.json via main process
-        if (window.electronAPI?.getAppInfo) {
-          const info = await window.electronAPI.getAppInfo();
-          document.getElementById("aboutName").textContent = info.name;
-          document.getElementById("aboutVersion").textContent =
-            "v" + info.version;
-          document.getElementById("aboutDescription").textContent =
-            info.description;
-        }
-        aboutOverlay.classList.add("active");
-      }
-
-      function closeAboutModal() {
-        aboutOverlay.classList.remove("active");
-      }
-
-      document
-        .getElementById("about-btn")
-        ?.addEventListener("click", openAboutModal);
-      aboutCloseBtn?.addEventListener("click", closeAboutModal);
-      aboutOverlay?.addEventListener("click", (e) => {
-        if (e.target === aboutOverlay) closeAboutModal();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && aboutOverlay.classList.contains("active"))
-          closeAboutModal();
-      });
-
-      aboutGithub?.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (window.electronAPI?.openExternal) {
-          window.electronAPI.openExternal(
-            "https://github.com/sanchez314c/unified-ai",
-          );
-        }
-      });
-
-      aboutEmail?.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (window.electronAPI?.openExternal) {
-          window.electronAPI.openExternal(
-            "mailto:software@jasonpaulmichaels.co",
-          );
-        }
-      });
-
-      // ── Layout & Config ──
-      let availableLLMs = [];
-      let activeLLMs = [];
-
-      async function initConfig() {
-        availableLLMs = await window.electronAPI.getAvailableLLMs();
-        activeLLMs = await window.electronAPI.getActiveLLMs();
-        populateConfigSlots();
-      }
-
-      function populateConfigSlots() {
-        for (let i = 0; i < 4; i++) {
-          const select = document.getElementById(`slot${i}`);
-          select.innerHTML = "";
-          availableLLMs.forEach((llm) => {
-            const option = document.createElement("option");
-            option.value = llm.key;
-            option.textContent = llm.name;
-            if (activeLLMs[i] === llm.key) {
-              option.selected = true;
-            }
-            select.appendChild(option);
-          });
-        }
-      }
-
-      function sendLayout(layout) {
-        window.electronAPI.changeLayout(layout);
-      }
-
-      function restoreLayout() {
-        window.electronAPI.restoreLayout();
-      }
-
-      function toggleConfigPanel() {
-        const panel = document.getElementById("configPanel");
-        if (!panel) return;
-
-        if (panel.style.display === "none" || panel.style.display === "") {
-          panel.style.display = "block";
-          window.electronAPI.showConfigPanel();
-          initConfig();
-        } else {
-          panel.style.display = "none";
-          window.electronAPI.hideConfigPanel();
-        }
-      }
-
-      function updateActiveLLM(position, llmKey) {
-        window.electronAPI.setActiveLLM(position, llmKey);
-        activeLLMs[position] = llmKey;
-        updateStatusBarCount();
-      }
-
-      // ── Status Bar ──
-      async function initStatusBar() {
-        if (window.electronAPI?.getAppInfo) {
-          const info = await window.electronAPI.getAppInfo();
-          const versionEl = document.getElementById("statusBarVersion");
-          if (versionEl) versionEl.textContent = "v" + info.version;
-        }
-        updateStatusBarCount();
-      }
-
-      function updateStatusBarCount() {
-        const itemsEl = document.getElementById("statusBarItems");
-        if (itemsEl) {
-          const count = activeLLMs.length;
-          itemsEl.textContent =
-            count + " active model" + (count !== 1 ? "s" : "");
-        }
-      }
-
-      // Initialize on load
-      window.addEventListener("DOMContentLoaded", async () => {
-        await initConfig();
-        await initStatusBar();
-      });
-    </script>
+    <script src="renderer.js"></script>
   </body>
 </html>

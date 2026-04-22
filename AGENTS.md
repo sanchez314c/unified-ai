@@ -32,19 +32,19 @@ Unified AI Hub is a multi-platform Electron desktop application that provides a 
 
 ### Key Architectural Patterns
 
-**Multi-View Management**
+### Multi-View Management
 
 - Each AI service runs in its own BrowserView with isolated session storage
 - Views are positioned absolutely within the main window using layout calculations
 - Invisible views are positioned off-screen (`x: -9999, y: -9999`) rather than destroyed for performance
 
-**Layout System**
+### Layout System
 
 - Dynamic layout engine that recalculates view bounds on window resize
 - Supports 6 layout modes: horizontal (3 views), vertical (3 views), grid (2x2), 4-column, focus (one large, others mini), and maximize (single view)
 - Layout persistence with previous state tracking for maximize/restore functionality
 
-**Session Isolation**
+### Session Isolation
 
 - Each AI service uses `persist:[service-key]` partition for isolated cookie/storage
 - Enables simultaneous login to multiple AI services without conflicts
@@ -149,7 +149,7 @@ Defined in the application menu (`createMenu()` function):
 
 ### Resource Structure
 
-```
+```text
 resources/
 ├── icons/           # Application icons in various sizes/formats
 │   ├── icon.icns    # macOS icon bundle

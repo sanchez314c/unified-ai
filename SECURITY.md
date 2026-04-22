@@ -34,7 +34,7 @@ Unified AI Hub is an Electron wrapper that loads third-party AI websites in isol
 If you find a security issue:
 
 1. **Do not** open a public GitHub issue
-2. Email: software@jasonpaulmichaels.co
+2. Email: <software@jasonpaulmichaels.co>
 3. Include a description of the vulnerability and steps to reproduce
 4. Allow reasonable time for a fix before public disclosure
 

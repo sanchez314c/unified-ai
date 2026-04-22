@@ -26,21 +26,21 @@ command_exists() { command -v "$1" >/dev/null 2>&1; }
 
 # ── Platform Check ──
 if [ "$(uname)" != "Darwin" ]; then
-    print_error "This script is for macOS only"
-    exit 1
+  print_error "This script is for macOS only"
+  exit 1
 fi
 
 print_status "🚀 Starting Unified AI Hub from source (macOS)..."
 
 # ── Dependency Check ──
 if ! command_exists node; then
-    print_error "Node.js is not installed. Install with: brew install node"
-    exit 1
+  print_error "Node.js is not installed. Install with: brew install node"
+  exit 1
 fi
 
 if ! command_exists npm; then
-    print_error "npm is not installed. Install with: brew install node"
-    exit 1
+  print_error "npm is not installed. Install with: brew install node"
+  exit 1
 fi
 
 # ── Cleanup Zombie Processes ──
@@ -52,22 +52,22 @@ pkill -f "electron.*unified-ai" 2>/dev/null
 
 # Check and kill processes on configured ports
 for PORT in $DEV_SERVER_PORT $ELECTRON_DEBUG_PORT $ELECTRON_INSPECT_PORT; do
-    PID=$(lsof -ti:$PORT 2>/dev/null)
-    if [ -n "$PID" ]; then
-        print_warning "Killing process on port $PORT (PID: $PID)"
-        kill -9 $PID 2>/dev/null
-    fi
+  PID=$(lsof -ti:$PORT 2>/dev/null)
+  if [ -n "$PID" ]; then
+    print_warning "Killing process on port $PORT (PID: $PID)"
+    kill -9 $PID 2>/dev/null
+  fi
 done
 
 sleep 1
 
 # ── Install Dependencies ──
 if [ ! -d "node_modules" ]; then
-    print_status "Installing dependencies..."
-    npm install || {
-        print_error "Failed to install dependencies"
-        exit 1
-    }
+  print_status "Installing dependencies..."
+  npm install || {
+    print_error "Failed to install dependencies"
+    exit 1
+  }
 fi
 
 # ── Environment Variables ──

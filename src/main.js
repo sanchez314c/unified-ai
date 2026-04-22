@@ -15,12 +15,15 @@ let currentLayout = "horizontal";
 let previousLayout = "horizontal";
 let configPanelVisible = false;
 
+// ── Config Panel ──
+const CONFIG_PANEL_HEIGHT = 160;
+
 // ── Glass Float Layout Constants ──
-const BODY_PAD = 16; // Float gap between window edge and app container
+const BODY_PAD = 20; // Float gap — room for body::before rounded window shadow (Rule 5)
 const CTRL_BAR_H = 48; // Control bar height
 const STATUS_BAR_H = 28; // Status bar footer height
-const VIEW_TOP = BODY_PAD + CTRL_BAR_H; // 64 — where BrowserViews start vertically
-const VIEW_BOTTOM_PAD = BODY_PAD + STATUS_BAR_H; // 44 — account for status bar + bottom body padding
+const VIEW_TOP = BODY_PAD + CTRL_BAR_H; // 68 — where BrowserViews start vertically
+const VIEW_BOTTOM_PAD = BODY_PAD + STATUS_BAR_H; // 48 — account for status bar + bottom body padding
 const VIEW_PAD = BODY_PAD; // Side float gap — matches body padding for corner clearance
 
 // Configuration for LLM services
@@ -100,7 +103,7 @@ function createWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      webviewTag: true,
+      webviewTag: false,
       partition: "persist:main",
       preload: path.join(__dirname, "preload.js"),
       sandbox: false,
@@ -156,11 +159,19 @@ function createBrowserViews() {
       },
     );
     views[key].webContents.setWindowOpenHandler(({ url }) => {
-      const allowed = /^https?:/i;
-      if (allowed.test(url)) {
-        return { action: "allow" };
+      // Open external links in system browser, never embed in app
+      if (typeof url === "string" && /^https?:/i.test(url)) {
+        shell.openExternal(url);
       }
       return { action: "deny" };
+    });
+    // Prevent navigation away from the service URL
+    views[key].webContents.on("will-navigate", (event, url) => {
+      const serviceUrl = llmConfig[key].url;
+      if (!url.startsWith(serviceUrl)) {
+        event.preventDefault();
+        shell.openExternal(url);
+      }
     });
     mainWindow.addBrowserView(views[key]);
   });
@@ -411,48 +422,6 @@ function setFourColumnLayout() {
   currentLayout = "four-column";
 }
 
-function setFocusLayout(focused = "claude") {
-  const bounds = mainWindow.getContentBounds();
-  const availWidth = bounds.width - 2 * VIEW_PAD;
-  const availHeight = bounds.height - VIEW_TOP - VIEW_BOTTOM_PAD;
-  const miniHeight = 100;
-  const mainHeight = availHeight - miniHeight;
-
-  // Hide all first
-  Object.values(views).forEach((view) => {
-    view.setBounds({ x: -9999, y: -9999, width: 0, height: 0 });
-  });
-
-  // Show focused one large
-  views[focused].setBounds({
-    x: VIEW_PAD,
-    y: VIEW_TOP,
-    width: availWidth,
-    height: mainHeight,
-  });
-
-  // Show only other active views as mini previews at bottom
-  const otherActive = activeLLMs.filter((key) => key !== focused);
-  if (otherActive.length > 0) {
-    const miniWidth = Math.floor(availWidth / otherActive.length);
-    otherActive.forEach((key, index) => {
-      if (views[key]) {
-        views[key].setBounds({
-          x: VIEW_PAD + index * miniWidth,
-          y: VIEW_TOP + mainHeight,
-          width:
-            index === otherActive.length - 1
-              ? availWidth - miniWidth * index
-              : miniWidth,
-          height: miniHeight,
-        });
-      }
-    });
-  }
-
-  currentLayout = "focus";
-}
-
 function setMaximizeLayout(focused = "claude") {
   const bounds = mainWindow.getContentBounds();
   const availWidth = bounds.width - 2 * VIEW_PAD;
@@ -491,9 +460,6 @@ function restoreFromMaximize() {
       break;
     case "four-column":
       setFourColumnLayout();
-      break;
-    case "focus":
-      setHorizontalLayout();
       break;
     default:
       setHorizontalLayout();
@@ -628,15 +594,7 @@ function handleResize() {
   else if (currentLayout === "vertical") setVerticalLayout();
   else if (currentLayout === "grid") setGridLayout();
   else if (currentLayout === "four-column") setFourColumnLayout();
-  else if (currentLayout === "focus") {
-    const focusedView = Object.keys(views).find((key) => {
-      const b = views[key].getBounds();
-      return (
-        b.x === VIEW_PAD && b.y === VIEW_TOP && b.width > 0 && b.height > 200
-      );
-    });
-    if (focusedView) setFocusLayout(focusedView);
-  } else if (currentLayout === "maximize") {
+  else if (currentLayout === "maximize") {
     const maximizedView = Object.keys(views).find((key) => {
       const b = views[key].getBounds();
       return b.x === VIEW_PAD && b.y === VIEW_TOP && b.width > 0;
@@ -679,10 +637,6 @@ ipcMain.on("change-layout", (event, layout) => {
   }
 });
 
-ipcMain.on("maximize-view", (event, viewKey) => {
-  setMaximizeLayout(viewKey);
-});
-
 ipcMain.on("restore-layout", (event) => {
   if (currentLayout === "maximize") {
     restoreFromMaximize();
@@ -696,7 +650,7 @@ ipcMain.on("set-active-llm", (event, data) => {
 ipcMain.on("show-config-panel", () => {
   if (configPanelVisible) return;
   configPanelVisible = true;
-  const configPanelHeight = 160;
+  const configPanelHeight = CONFIG_PANEL_HEIGHT;
   Object.keys(views).forEach((key) => {
     const bounds = views[key].getBounds();
     if (bounds.y > 0) {
@@ -713,7 +667,7 @@ ipcMain.on("show-config-panel", () => {
 ipcMain.on("hide-config-panel", () => {
   if (!configPanelVisible) return;
   configPanelVisible = false;
-  const configPanelHeight = 160;
+  const configPanelHeight = CONFIG_PANEL_HEIGHT;
   Object.keys(views).forEach((key) => {
     const bounds = views[key].getBounds();
     if (bounds.y > configPanelHeight) {
@@ -728,7 +682,7 @@ ipcMain.on("hide-config-panel", () => {
 });
 
 ipcMain.handle("get-active-llms", () => {
-  return activeLLMs;
+  return [...activeLLMs];
 });
 
 ipcMain.handle("get-available-llms", () => {

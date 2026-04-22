@@ -3,7 +3,6 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("electronAPI", {
   // ── Layout Controls ──
   changeLayout: (layout) => ipcRenderer.send("change-layout", layout),
-  maximizeView: (viewKey) => ipcRenderer.send("maximize-view", viewKey),
   restoreLayout: () => ipcRenderer.send("restore-layout"),
   setActiveLLM: (position, llmKey) =>
     ipcRenderer.send("set-active-llm", { position, llmKey }),

@@ -26,34 +26,34 @@ command_exists() { command -v "$1" >/dev/null 2>&1; }
 
 # ── Linux Sandbox Fix ──
 fix_linux_sandbox() {
-    print_status "Applying Linux sandbox fix..."
-    if [ "$(sysctl -n kernel.unprivileged_userns_clone 2>/dev/null)" != "1" ]; then
-        if sudo -n sysctl -w kernel.unprivileged_userns_clone=1 >/dev/null 2>&1; then
-            print_success "Sandbox fix applied"
-        else
-            print_warning "Could not apply sandbox fix (sudo requires password), using --no-sandbox flag"
-            print_warning "Run: sudo sysctl -w kernel.unprivileged_userns_clone=1"
-        fi
+  print_status "Applying Linux sandbox fix..."
+  if [ "$(sysctl -n kernel.unprivileged_userns_clone 2>/dev/null)" != "1" ]; then
+    if sudo -n sysctl -w kernel.unprivileged_userns_clone=1 >/dev/null 2>&1; then
+      print_success "Sandbox fix applied"
+    else
+      print_warning "Could not apply sandbox fix (sudo requires password), using --no-sandbox flag"
+      print_warning "Run: sudo sysctl -w kernel.unprivileged_userns_clone=1"
     fi
+  fi
 }
 
 # ── Platform Check ──
 if [ "$(uname)" != "Linux" ]; then
-    print_error "This script is for Linux only"
-    exit 1
+  print_error "This script is for Linux only"
+  exit 1
 fi
 
 print_status "🚀 Starting Unified AI Hub from source (Linux)..."
 
 # ── Dependency Check ──
 if ! command_exists node; then
-    print_error "Node.js is not installed. Install with: sudo apt install nodejs"
-    exit 1
+  print_error "Node.js is not installed. Install with: sudo apt install nodejs"
+  exit 1
 fi
 
 if ! command_exists npm; then
-    print_error "npm is not installed. Install with: sudo apt install npm"
-    exit 1
+  print_error "npm is not installed. Install with: sudo apt install npm"
+  exit 1
 fi
 
 # ── Cleanup Zombie Processes ──
@@ -66,24 +66,24 @@ pkill -9 -f "electron.*unified-ai" 2>/dev/null
 
 # Check and kill processes on configured ports
 for PORT in $DEV_SERVER_PORT $ELECTRON_DEBUG_PORT $ELECTRON_INSPECT_PORT; do
-    PID=$(lsof -ti:$PORT 2>/dev/null)
-    if [ -n "$PID" ]; then
-        print_warning "Killing process on port $PORT (PID: $PID)"
-        kill "$PID" 2>/dev/null
-        sleep 0.3
-        kill -9 "$PID" 2>/dev/null
-    fi
+  PID=$(lsof -ti:$PORT 2>/dev/null)
+  if [ -n "$PID" ]; then
+    print_warning "Killing process on port $PORT (PID: $PID)"
+    kill "$PID" 2>/dev/null
+    sleep 0.3
+    kill -9 "$PID" 2>/dev/null
+  fi
 done
 
 sleep 1
 
 # ── Install Dependencies ──
 if [ ! -d "node_modules" ]; then
-    print_status "Installing dependencies..."
-    npm install || {
-        print_error "Failed to install dependencies"
-        exit 1
-    }
+  print_status "Installing dependencies..."
+  npm install || {
+    print_error "Failed to install dependencies"
+    exit 1
+  }
 fi
 
 # ── Apply Linux Sandbox Fix ──

@@ -67,7 +67,7 @@ No build step is needed for development. The app runs directly from `src/main.js
 
 4. Commit with conventional commit format:
 
-   ```
+   ```text
    feat: add new layout mode
    fix: resolve view overlap on resize
    docs: update API reference
