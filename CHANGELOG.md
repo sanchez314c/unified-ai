@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed - 2026-12-12 00:33 (Window Fix + Electron 45)
+
+**MASTER CONTROL**: Ported the verified META Mover window fix (desktop-detected chrome, app-drawn resize, Hyprland window controls) and upgraded Electron 27 → 45.
+
+- Electron upgraded `^27.3.11` → `^45.7.0` (Chromium 156 carries the upstream fix for windows shrinking on sub-1.0 monitor scale; no scale workaround flags added)
+- New `src/window-chrome.js`: Hyprland (HYPRLAND_INSTANCE_SIGNATURE / XDG_CURRENT_DESKTOP) = "compositor" chrome, everything else = "app" chrome
+- Compositor chrome (Hyprland): `html.compositor-chrome` drops the transparent margin and `body::before` shadow; BrowserView layout pad becomes 0 (`BODY_PAD` chrome-dependent) so views sit flush with the panel
+- App chrome: shadow margin widened 20px → 40px (old margin clipped the 32px shadow extent square); `body::before` radius set to the panel corner (20px = `--radius-xl`) with the layered non-clipping shadow
+- Known trap fixed: `disable-gpu-compositing` is now skipped when chrome is "compositor" — with `show:false` + `ready-to-show` it prevented the first frame from compositing on native Wayland, so the window never appeared
+- New `src/window-resize.js` + renderer grab strips (port of META Mover `ResizeHandles`): system resize off for app chrome on Linux/Windows (`resizable: false`), 8 app-drawn edge/corner strips with correct cursors, min size 960×600 respected via `get-window-bounds`/`set-window-bounds` IPC with `sanitizeBounds` validation
+- Non-Hyprland Linux starts through XWayland (`ozone-platform x11` before ready) so app-drawn left/top resize works
+- New `src/hyprland-window-controls.js`: minimize/maximize on Hyprland via `omarchy-hyprland-window-minimize` / Hyprland Lua dispatchers (classic fallback), addressed to the app's own window by main-process pid; Electron fallback elsewhere
+- Preload exposes `windowChrome`, `platform`, `getWindowBounds`, `setWindowBounds`; preload is unbundled so `process.env` detection runs in-process (no `additionalArguments` needed)
+- Pure logic (detection, resize math, bounds validation, Hyprland controls with fake exec) verified with node asserts; `npm run pack` (electron-builder --dir) builds with Electron 45.7.0
+- Timestamped backups created: `src/*.backup.20261212_003256`, `package*.json/CHANGELOG.md` same stamp
+
+---
+
 ### Changed - 2026-03-14 20:10 (Neo-Noir Glass Monitor Restyle)
 
 **MASTER CONTROL**: Applied Neo-Noir Glass Monitor design system to full spec compliance.

@@ -8,6 +8,26 @@ const {
   shell,
 } = require("electron");
 const path = require("path");
+const {
+  detectWindowChrome,
+  usesAppDrawnResize,
+  needsX11ForAppResize,
+} = require("./window-chrome");
+const { sanitizeBounds } = require("./window-resize");
+const {
+  execFilePort,
+  HyprlandWindowControls,
+} = require("./hyprland-window-controls");
+
+// Who draws the window edge: Hyprland owns it ("compositor"), everywhere else
+// the app draws its own shadow inside a transparent margin ("app").
+const windowChrome = detectWindowChrome(process.platform, process.env);
+
+// Hyprland needs the desktop's own commands for minimize/maximize.
+const hyprlandControls =
+  windowChrome === "compositor"
+    ? new HyprlandWindowControls(execFilePort, process.pid)
+    : null;
 
 let mainWindow;
 let views = {};
@@ -19,12 +39,20 @@ let configPanelVisible = false;
 const CONFIG_PANEL_HEIGHT = 160;
 
 // ── Glass Float Layout Constants ──
-const BODY_PAD = 20; // Float gap — room for body::before rounded window shadow (Rule 5)
+// Float gap — room for the body::before rounded window shadow (Rule 5). Must
+// exceed the shadow extent or the window edge clips the halo square.
+// Compositor chrome (Hyprland): the window IS the panel — no transparent
+// margin, so BrowserViews sit flush with the window edge.
+const BODY_PAD = windowChrome === "compositor" ? 0 : 40;
 const CTRL_BAR_H = 48; // Control bar height
 const STATUS_BAR_H = 28; // Status bar footer height
-const VIEW_TOP = BODY_PAD + CTRL_BAR_H; // 68 — where BrowserViews start vertically
-const VIEW_BOTTOM_PAD = BODY_PAD + STATUS_BAR_H; // 48 — account for status bar + bottom body padding
+const VIEW_TOP = BODY_PAD + CTRL_BAR_H; // where BrowserViews start vertically
+const VIEW_BOTTOM_PAD = BODY_PAD + STATUS_BAR_H; // status bar + bottom body padding
 const VIEW_PAD = BODY_PAD; // Side float gap — matches body padding for corner clearance
+
+// ── Window Size Limits ──
+// Must match minWidth/minHeight in the BrowserWindow options below.
+const MIN_WINDOW_SIZE = { width: 960, height: 600 };
 
 // Configuration for LLM services
 const llmConfig = {
@@ -96,8 +124,11 @@ function createWindow() {
     frame: false, // NO native chrome — CRITICAL
     transparent: true, // Alpha channel enabled
     backgroundColor: "#00000000", // Fully transparent
-    hasShadow: false, // NO OS shadow — CSS handles depth
-    resizable: true,
+    hasShadow: false, // NO OS shadow — CSS handles depth (app chrome) or the compositor draws it
+    // App-drawn chrome: the system border sits in the transparent margin, so the
+    // renderer's own grab strips on the visible edge do the resizing instead.
+    // Compositor chrome (Hyprland): the system border is already the visible edge.
+    resizable: !usesAppDrawnResize(process.platform, windowChrome),
     roundedCorners: true,
     ...(isMac ? { titleBarStyle: "hiddenInset" } : {}),
     webPreferences: {
@@ -690,11 +721,25 @@ ipcMain.handle("get-available-llms", () => {
 });
 
 // ── Window Control IPC Handlers (Dark Neo Glass) ──
+// On Hyprland, Electron's minimize()/maximize() do nothing, so the buttons go
+// through the desktop's own commands addressed to this window; every other
+// desktop (or on failure) falls back to Electron.
+async function compositorAction(action) {
+  if (!hyprlandControls) return false;
+  try {
+    return await hyprlandControls[action]();
+  } catch {
+    return false;
+  }
+}
+
 ipcMain.handle("minimize-window", async () => {
+  if (await compositorAction("minimize")) return;
   if (mainWindow) mainWindow.minimize();
 });
 
 ipcMain.handle("maximize-window", async () => {
+  if (await compositorAction("toggleMaximize")) return;
   if (mainWindow) {
     mainWindow.isMaximized() ? mainWindow.unmaximize() : mainWindow.maximize();
   }
@@ -702,6 +747,19 @@ ipcMain.handle("maximize-window", async () => {
 
 ipcMain.handle("close-window", async () => {
   if (mainWindow) mainWindow.close();
+});
+
+// ── App-Drawn Resize IPC (see src/window-resize.js) ──
+ipcMain.handle("get-window-bounds", () => {
+  if (!mainWindow || mainWindow.isDestroyed()) return null;
+  return mainWindow.getBounds();
+});
+
+ipcMain.handle("set-window-bounds", (event, value) => {
+  const bounds = sanitizeBounds(value, MIN_WINDOW_SIZE);
+  if (bounds && mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.setBounds(bounds);
+  }
 });
 
 // ── About Modal IPC Handlers ──
@@ -726,8 +784,21 @@ ipcMain.handle("open-external", async (event, url) => {
 // Must be set BEFORE app.ready
 if (process.platform === "linux") {
   app.commandLine.appendSwitch("enable-transparent-visuals");
-  app.commandLine.appendSwitch("disable-gpu-compositing"); // NOT --disable-gpu
+  // NOT --disable-gpu. Known trap: with show:false + ready-to-show, this switch
+  // stops the hidden window from ever compositing a first frame on native
+  // Wayland (Hyprland), so ready-to-show never fires and the window never
+  // appears. Skip it when the compositor owns the chrome; keep it elsewhere.
+  if (windowChrome !== "compositor") {
+    app.commandLine.appendSwitch("disable-gpu-compositing");
+  }
   app.commandLine.appendSwitch("no-sandbox");
+}
+
+// Native Wayland cannot move a window, so left/top app-drawn resize would fail.
+// Linux desktops that need app-drawn resize (GNOME, KDE...) run through
+// XWayland (X11) instead. Must run before app ready.
+if (needsX11ForAppResize(process.platform, process.env)) {
+  app.commandLine.appendSwitch("ozone-platform", "x11");
 }
 
 // ── App Lifecycle ──

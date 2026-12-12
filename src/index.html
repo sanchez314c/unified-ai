@@ -153,7 +153,7 @@
       }
 
       body {
-        padding: 20px; /* Float gap — room for window shadow to breathe (Rule 5) */
+        padding: 40px; /* Float gap — must exceed the shadow extent (26px) or the window edge clips the halo square (Rule 5) */
         height: 100vh;
         box-sizing: border-box;
         overflow: hidden;
@@ -171,21 +171,33 @@
       }
 
       /* Rounded window shadow — body::before mirrors .app-container shape.
-         border-radius 36px (LARGER than --radius-xl 20px) so corners stay round
-         as shadow diffuses outward. filter: drop-shadow() on body composites a
-         rectangle — wrong. box-shadow on .app-container loses corner curvature
-         at fade extremes — wrong. This is the only correct pattern. (Rule 5) */
+         border-radius = --radius-xl (20px), the panel corner, so the shadow
+         follows the panel outline as it diffuses outward. filter:
+         drop-shadow() on body composites a rectangle — wrong. box-shadow on
+         .app-container loses corner curvature at fade extremes — wrong. This
+         is the only correct pattern. (Rule 5) */
       body::before {
         content: "";
         position: fixed;
-        inset: 20px;
-        border-radius: 36px;
+        inset: 40px;
+        border-radius: 20px; /* = --radius-xl, the panel corner */
         box-shadow:
-          0 4px 8px rgba(0, 0, 0, 0.4),
-          0 8px 20px rgba(0, 0, 0, 0.45),
-          0 14px 36px rgba(0, 0, 0, 0.35);
+          0 1px 3px rgba(0, 0, 0, 0.3),
+          0 6px 14px -2px rgba(0, 0, 0, 0.32),
+          0 14px 30px -6px rgba(0, 0, 0, 0.38);
         pointer-events: none;
         z-index: -1;
+      }
+
+      /* Compositor chrome (Hyprland, see src/window-chrome.js): the window IS
+         the panel. The compositor rounds the corners and draws the shadow
+         outside the window, so the resize grab sits on the visible edge. A
+         transparent CSS margin would push the grab zone 40px outside. */
+      html.compositor-chrome body {
+        padding: 0;
+      }
+      html.compositor-chrome body::before {
+        display: none;
       }
 
       /* Universal box-sizing — prevents padding from overflowing containers */
@@ -1235,6 +1247,7 @@
       </div>
     </div>
 
+    <script src="window-resize.js"></script>
     <script src="renderer.js"></script>
   </body>
 </html>
