@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed - 2026-12-12 00:51 (Global Zoom Attach)
+
+**MASTER CONTROL**: Zoom was measured NOT working: keys go to the FOCUSED webContents, and this app shows the AI services in BrowserViews stacked over the main page, so a handler on the main window's webContents only ever fired when the control bar itself had focus. Rewired per the Window-Fix BRIEF.
+
+- `src/zoom-shortcuts.js`: new `attachZoomShortcutsGlobally(app, platform)` + exported `ZOOM_CONTENTS_TYPES` — registers `app.on("web-contents-created")` and attaches `attachZoomShortcuts` to every contents whose `getType()` is `window`, `browserView` or `webview`. `attachZoomShortcuts` itself unchanged; doc comments corrected (they claimed zoom only affects the control-bar page, which was the bug)
+- `src/main.js`: dropped the per-window `attachZoomShortcuts(mainWindow.webContents, ...)` call in `createWindow()`; `attachZoomShortcutsGlobally(app, process.platform)` now runs at module load, before any window/view is created
+- `src/main.js`: removed the pre-existing `CmdOrCtrl+0` accelerator from the View menu's "Restore Layout" item — application-menu accelerators consume the keystroke before `before-input-event` fires, so Ctrl+0 could never reset zoom while it was bound. Restore Layout stays available via the menu item and the renderer's restore control
+- `tests/zoom-shortcuts.test.js`: +3 tests (8 total, all pass): global attach covers window/browserView/webview types, ignores other types (`backgroundPage`, `serviceWorker`, `remote`), and the attach list is pinned
+- Backup stamp for this change: `20261212_005110` (`src/main.js`, `src/zoom-shortcuts.js`, `tests/zoom-shortcuts.test.js`, `CHANGELOG.md`)
+
+### Added - 2026-12-12 00:47 (Keyboard Zoom)
+
+**MASTER CONTROL**: Ported META Mover's keyboard zoom (commit 65b0092) so Ctrl+= / Ctrl+- / Ctrl+0 work on every layout.
+
+- New `src/zoom-shortcuts.js`: `nextZoomLevel` pure helper (key-value based, so Linux layouts that report Ctrl+- as `_` or keypad `Subtract` still zoom out) + `attachZoomShortcuts` on `before-input-event`, step 0.5, clamped to [-3, 4]; macOS uses Cmd
+- `src/main.js`: `createWindow()` attaches it to the main window's `webContents` — the default Electron menu's `CmdOrCtrl+-` registration is what made zoom-out miss on some layouts; this bypasses it entirely (zoom affects the control-bar page, not the BrowserViews)
+- Header min/max buttons verified wired end-to-end: `index.html` `#window-minimize-btn`/`#window-maximize-btn` → `renderer.js` → preload `electronAPI.minimizeWindow/maximizeWindow` → `minimize-window`/`maximize-window` IPC → HyprlandWindowControls with Electron fallback; close stays Electron
+- New `tests/zoom-shortcuts.test.js` (5 tests, Node built-in `node --test`, zero dependencies — repo still has no test framework, `npm test` stays the no-op placeholder): all pass; `node --check` clean on all touched files
+- Backup: `src/main.js` + `CHANGELOG.md` stamped `20261212_004702`
+
+---
+
 ### Changed - 2026-12-12 00:33 (Window Fix + Electron 45)
 
 **MASTER CONTROL**: Ported the verified META Mover window fix (desktop-detected chrome, app-drawn resize, Hyprland window controls) and upgraded Electron 27 → 45.

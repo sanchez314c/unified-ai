@@ -18,6 +18,9 @@ const {
   execFilePort,
   HyprlandWindowControls,
 } = require("./hyprland-window-controls");
+const {
+  attachZoomShortcutsGlobally,
+} = require("./zoom-shortcuts");
 
 // Who draws the window edge: Hyprland owns it ("compositor"), everywhere else
 // the app draws its own shadow inside a transparent margin ("app").
@@ -28,6 +31,11 @@ const hyprlandControls =
   windowChrome === "compositor"
     ? new HyprlandWindowControls(execFilePort, process.pid)
     : null;
+
+// Keyboard zoom (Ctrl+= / Ctrl+- / Ctrl+0) for EVERY surface: the main page
+// and every BrowserView/webview, whatever has focus. Registered at module
+// load so it catches all webContents the app later creates.
+attachZoomShortcutsGlobally(app, process.platform);
 
 let mainWindow;
 let views = {};
@@ -144,6 +152,12 @@ function createWindow() {
     title: "Unified AI Hub",
     icon: path.join(__dirname, "..", "resources", "icons", "icon.png"),
   });
+
+  // Keyboard zoom (Ctrl+= / Ctrl+- / Ctrl+0) is attached globally via
+  // app.on("web-contents-created") — see the attachZoomShortcutsGlobally call
+  // near the top of this file — because keys go to the FOCUSED webContents:
+  // while a BrowserView has focus, a handler on the main window's page never
+  // fires.
 
   // Load the control interface
   mainWindow.loadFile(path.join(__dirname, "index.html"));
@@ -585,7 +599,10 @@ function createMenu() {
         },
         {
           label: "Restore Layout",
-          accelerator: "CmdOrCtrl+0",
+          // No accelerator: CmdOrCtrl+0 now resets zoom (the app-menu
+          // accelerator would consume the key before the zoom handler in
+          // before-input-event ever sees it). Layout restore stays available
+          // via this menu item and the renderer's restore-layout control.
           click: () => {
             if (currentLayout === "maximize") {
               restoreFromMaximize();
